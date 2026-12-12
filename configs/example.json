@@ -1,0 +1,17 @@
+{
+  "_comment": "EXAMPLE/PLACEHOLDER: Replace URL and CSS selectors for a real public directory.",
+  "source_organization": "Example Furniture Manufacturers Association",
+  "country": "Germany",
+  "industry_sector": "Industrial Manufacturers",
+  "start_url": "https://example.org/members?page=1",
+  "item_selector": "ul.members > li.member",
+  "fields": {
+    "company_name": "h3.name",
+    "city": "span.city",
+    "website": "a.website@href",
+    "phone": "a[href^='tel:']@href",
+    "email": "a[href^='mailto:']@href"
+  },
+  "next_page_selector": "a.next@href",
+  "jitter": [2.0, 4.0]
+}
