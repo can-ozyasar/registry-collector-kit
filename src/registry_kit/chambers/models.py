@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
-from collections.abc import Mapping
 from typing import Any
 from urllib.parse import urlparse
 

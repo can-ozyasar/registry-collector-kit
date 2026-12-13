@@ -2,7 +2,14 @@ import csv
 
 import pytest
 
-from registry_kit.chambers import Company, FetchError, GenericChamberScraper, SiteConfig, Storage, ValidationError
+from registry_kit.chambers import (
+    Company,
+    FetchError,
+    GenericChamberScraper,
+    SiteConfig,
+    Storage,
+    ValidationError,
+)
 
 PAGE1 = """
 <ul class="members">

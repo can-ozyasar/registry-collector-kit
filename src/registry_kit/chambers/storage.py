@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import csv
 import sqlite3
+from collections.abc import Iterable
 from datetime import datetime
 from pathlib import Path
-from collections.abc import Iterable
 
 from .models import COMPANY_FIELDS, Company
 
