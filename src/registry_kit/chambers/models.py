@@ -4,8 +4,9 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Mapping
+from datetime import UTC, datetime
+from collections.abc import Mapping
+from typing import Any
 from urllib.parse import urlparse
 
 log = logging.getLogger(__name__)
@@ -56,10 +57,10 @@ class Company:
     website: str | None = None
     phone: str | None = None
     email: str | None = None
-    scraped_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    scraped_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     @classmethod
-    def from_raw(cls, raw: Mapping[str, Any], defaults: Mapping[str, str] | None = None) -> "Company":
+    def from_raw(cls, raw: Mapping[str, Any], defaults: Mapping[str, str] | None = None) -> Company:
         """Build a validated Company; invalid optional fields are cleared rather than failing the row."""
         merged = {**(defaults or {}), **{k: v for k, v in raw.items() if clean_text(v)}}
         name = clean_text(merged.get("company_name"))

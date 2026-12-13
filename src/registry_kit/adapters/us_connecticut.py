@@ -6,7 +6,7 @@ import os
 import random
 import re
 import time
-from typing import Iterator, Optional
+from collections.abc import Iterator
 
 import httpx
 
@@ -42,12 +42,12 @@ solutions sons stone supply supplies systems tile trading trade wholesale window
 """.split())
 
 
-def naics6(text) -> Optional[str]:
+def naics6(text) -> str | None:
     m = _NAICS.search(text) if isinstance(text, str) else None
     return m.group(1) if m else None
 
 
-def _text(value) -> Optional[str]:
+def _text(value) -> str | None:
     return value.strip() or None if isinstance(value, str) else None
 
 
@@ -67,7 +67,7 @@ def looks_like_individual(name: str) -> bool:
     return not any(t.lower().strip(".") in _BUSINESS_WORDS for t in tokens)
 
 
-def _address(raw: dict) -> Optional[str]:
+def _address(raw: dict) -> str | None:
     street = ", ".join(p for p in (_text(raw.get("billingstreet")), _text(raw.get("billing_unit"))) if p)
     state_zip = " ".join(p for p in (_text(raw.get("billingstate")), _text(raw.get("billingpostalcode"))) if p)
     country = _text(raw.get("billingcountry"))
@@ -77,7 +77,7 @@ def _address(raw: dict) -> Optional[str]:
     return ", ".join(parts) or None
 
 
-def parse_row(raw: dict) -> Optional[Candidate]:
+def parse_row(raw: dict) -> Candidate | None:
     if raw.get("status") != "Active" or raw.get("business_type") not in COMPANY_TYPES:
         return None
     name, acct, code = _text(raw.get("name")), _text(raw.get("accountnumber")), naics6(raw.get("naics_code"))
@@ -105,7 +105,7 @@ def search_params(naics: str, offset: int, limit: int) -> dict:
 def fetch_candidates(
     naics: str,
     limit: int,
-    client: Optional[httpx.Client] = None,
+    client: httpx.Client | None = None,
     exclude=frozenset(),
 ) -> Iterator[Candidate]:
     own = client is None

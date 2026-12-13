@@ -5,7 +5,7 @@ import csv
 import sqlite3
 from datetime import datetime
 from pathlib import Path
-from typing import Iterable
+from collections.abc import Iterable
 
 from .models import COMPANY_FIELDS, Company
 
@@ -38,7 +38,7 @@ class Storage:
         self._db = sqlite3.connect(self.output_dir / db_name)
         self._db.executescript(_SCHEMA)
 
-    def __enter__(self) -> "Storage":
+    def __enter__(self) -> Storage:
         return self
 
     def __exit__(self, *exc: object) -> None:

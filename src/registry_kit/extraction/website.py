@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from typing import Optional
 from urllib.parse import urljoin, urlparse
 
 import tldextract
@@ -48,7 +47,7 @@ def _visible(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"(?<=\d)[ .\u00a0](?=\d)", "", fold_ascii(text)))
 
 
-def name_matches(text: str, name: str, legal_id: Optional[str]) -> bool:
+def name_matches(text: str, name: str, legal_id: str | None) -> bool:
     norm = _visible(text)
     lid = re.sub(r"\D", "", legal_id or "")
     if len(lid) >= 9 and lid in norm:

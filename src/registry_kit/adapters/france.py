@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 import time
-from typing import Iterator, Optional
+from collections.abc import Iterator
 
 import httpx
 
@@ -19,7 +19,7 @@ def search_params(naf_code: str, page: int, per_page: int = 25) -> dict:
     return {"activite_principale": naf_code, "etat_administratif": "A", "page": page, "per_page": per_page}
 
 
-def parse_company(raw: dict) -> Optional[Candidate]:
+def parse_company(raw: dict) -> Candidate | None:
     if raw.get("etat_administratif") != "A" or raw.get("statut_diffusion") != "O":
         return None
     name = (raw.get("nom_complet") or "").strip()
@@ -38,7 +38,7 @@ def parse_company(raw: dict) -> Optional[Candidate]:
     )
 
 
-def fetch_candidates(naf_code: str, limit: int, client: Optional[httpx.Client] = None) -> Iterator[Candidate]:
+def fetch_candidates(naf_code: str, limit: int, client: httpx.Client | None = None) -> Iterator[Candidate]:
     own = client is None
     client = client or httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=20)
     try:

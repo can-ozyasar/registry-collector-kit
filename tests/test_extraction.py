@@ -12,14 +12,14 @@ from registry_kit.extraction.finalize import normalize_row
 from registry_kit.extraction.grounding import quote_in_text
 from registry_kit.schema import SECTORS, CompanyRecord
 
-BASE = dict(
-    company_name="Acme Bau GmbH",
-    sector=SECTORS[0],
-    country="DE",
-    source_name="Handelsregister",
-    source_url="https://example.org/x",
-    fetched_at="2026-10-07",
-)
+BASE = {
+    "company_name": "Acme Bau GmbH",
+    "sector": SECTORS[0],
+    "country": "DE",
+    "source_name": "Handelsregister",
+    "source_url": "https://example.org/x",
+    "fetched_at": "2026-10-07",
+}
 
 
 def test_schema_enforces_evidence_and_scope():

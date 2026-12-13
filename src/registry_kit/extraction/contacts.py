@@ -1,14 +1,12 @@
 """Syntax-level email and E.164 phone validation utilities."""
 from __future__ import annotations
 
-from typing import Optional
-
 import phonenumbers
 from email_validator import EmailNotValidError, validate_email
 from phonenumbers import NumberParseException, PhoneNumberType
 
 
-def clean_email(raw: str) -> Optional[str]:
+def clean_email(raw: str) -> str | None:
     try:
         return validate_email(raw.strip(), check_deliverability=False).normalized.lower()
     except EmailNotValidError:
@@ -23,12 +21,12 @@ def _parse_phone(raw: str, region: str):
     return parsed if phonenumbers.is_valid_number(parsed) else None
 
 
-def clean_phone(raw: str, region: str) -> Optional[str]:
+def clean_phone(raw: str, region: str) -> str | None:
     parsed = _parse_phone(raw, region)
     return phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164) if parsed else None
 
 
-def phone_kind(raw: str, region: str) -> Optional[str]:
+def phone_kind(raw: str, region: str) -> str | None:
     """Return ``'mobile'``, ``'fixed'``, or ``None`` when ambiguous/unknown."""
     parsed = _parse_phone(raw, region)
     if not parsed:

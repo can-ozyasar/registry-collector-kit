@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
@@ -37,16 +36,16 @@ class Candidate:
     name: str
     country: str
     legal_id: str
-    activity_code: Optional[str]
-    address: Optional[str]
-    website: Optional[str]
+    activity_code: str | None
+    address: str | None
+    website: str | None
     source_name: str
     source_url: str
-    phone: Optional[str] = None
-    email: Optional[str] = None
-    confidence: Optional[float] = None
-    provenance: Optional[str] = None
-    mobile: Optional[str] = None
+    phone: str | None = None
+    email: str | None = None
+    confidence: float | None = None
+    provenance: str | None = None
+    mobile: str | None = None
 
 
 class CompanyRecord(BaseModel):
@@ -55,11 +54,11 @@ class CompanyRecord(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     company_name: str
-    website: Optional[str] = None
-    email: Optional[str] = None
-    address: Optional[str] = None
-    mobile_phone: Optional[str] = None
-    company_phone: Optional[str] = None
+    website: str | None = None
+    email: str | None = None
+    address: str | None = None
+    mobile_phone: str | None = None
+    company_phone: str | None = None
     sector: str
     country: str
     source_name: str
@@ -82,7 +81,7 @@ class CompanyRecord(BaseModel):
         return value.upper()
 
     @model_validator(mode="after")
-    def _evidence_required(self) -> "CompanyRecord":
+    def _evidence_required(self) -> CompanyRecord:
         for field_name in EVIDENCE_FIELDS:
             if getattr(self, field_name) and not self.evidence.get(field_name):
                 raise ValueError(f"{field_name} is set without supporting evidence")

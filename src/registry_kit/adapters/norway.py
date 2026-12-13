@@ -9,7 +9,7 @@ import math
 import os
 import random
 import time
-from typing import Iterator, Optional
+from collections.abc import Iterator
 
 import httpx
 
@@ -39,11 +39,11 @@ def search_params(naeringskode: str, page: int, size: int = MAX_PAGE_SIZE) -> di
     }
 
 
-def _text(value) -> Optional[str]:
+def _text(value) -> str | None:
     return value.strip() or None if isinstance(value, str) else None
 
 
-def _address(addr: Optional[dict]) -> Optional[str]:
+def _address(addr: dict | None) -> str | None:
     if not addr:
         return None
     town = " ".join(p for p in (addr.get("postnummer"), addr.get("poststed")) if p)
@@ -66,7 +66,7 @@ def spread_pages(total_pages: int, want: int, seed=0) -> list[int]:
     return [rng.randrange(i * total_pages // want, (i + 1) * total_pages // want) for i in range(want)]
 
 
-def parse_unit(raw: dict) -> Optional[Candidate]:
+def parse_unit(raw: dict) -> Candidate | None:
     if raw.get("konkurs") or raw.get("underAvvikling") or raw.get("underTvangsavviklingEllerTvangsopplosning"):
         return None
     if raw.get("slettedato"):
@@ -97,7 +97,7 @@ def parse_unit(raw: dict) -> Optional[Candidate]:
 def fetch_candidates(
     naeringskode: str,
     limit: int,
-    client: Optional[httpx.Client] = None,
+    client: httpx.Client | None = None,
     exclude=frozenset(),
 ) -> Iterator[Candidate]:
     own = client is None

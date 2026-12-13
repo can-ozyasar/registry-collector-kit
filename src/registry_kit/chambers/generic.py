@@ -27,7 +27,7 @@ class SiteConfig:
     jitter: tuple[float, float] = (2.0, 4.0)
 
     @classmethod
-    def from_json(cls, path: Path | str) -> "SiteConfig":
+    def from_json(cls, path: Path | str) -> SiteConfig:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         data = {k: v for k, v in data.items() if not k.startswith("_")}
         if "jitter" in data:

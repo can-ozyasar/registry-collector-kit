@@ -7,7 +7,6 @@ import os
 import threading
 import time
 from pathlib import Path
-from typing import Optional
 from urllib import robotparser
 from urllib.parse import urlparse
 
@@ -20,7 +19,7 @@ DEFAULT_CACHE = Path.cwd() / ".cache" / "pages"
 
 
 class PoliteFetcher:
-    def __init__(self, cache_dir: Optional[Path] = DEFAULT_CACHE) -> None:
+    def __init__(self, cache_dir: Path | None = DEFAULT_CACHE) -> None:
         self._cache = Path(cache_dir) if cache_dir else None
         self._client = httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=8, follow_redirects=True)
         self._robots: dict[str, robotparser.RobotFileParser] = {}
@@ -55,10 +54,10 @@ class PoliteFetcher:
         if wait > 0:
             time.sleep(wait)
 
-    def _cache_path(self, url: str) -> Optional[Path]:
+    def _cache_path(self, url: str) -> Path | None:
         return self._cache / (hashlib.sha256(url.encode()).hexdigest() + ".json") if self._cache else None
 
-    def get_html(self, url: str) -> Optional[tuple[str, str]]:
+    def get_html(self, url: str) -> tuple[str, str] | None:
         """Return ``(final_url, html)`` or ``None`` when disallowed, non-HTML, or unreachable."""
         parsed = urlparse(url)
         if parsed.scheme not in ("http", "https") or not parsed.netloc or "." not in parsed.netloc:
@@ -73,7 +72,7 @@ class PoliteFetcher:
             cp.write_text(json.dumps({"url": got[0], "html": got[1]}), encoding="utf-8")
         return got
 
-    def _fetch(self, url: str) -> Optional[tuple[str, str]]:
+    def _fetch(self, url: str) -> tuple[str, str] | None:
         try:
             if not self._allowed(url):
                 return None
